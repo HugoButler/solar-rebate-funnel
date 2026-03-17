@@ -27,6 +27,8 @@ const Index = () => {
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", isDark);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", isDark ? "#141414" : "#ffffff");
   }, [isDark]);
   const [postcode, setPostcode] = useState("");
   const [billRange, setBillRange] = useState("");
