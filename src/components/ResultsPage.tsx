@@ -66,6 +66,7 @@ function calcBatteryRebate(kwh: number, rate: number): number {
 
 const ResultsPage = ({ billRange, phone, onHotLead }: ResultsPageProps) => {
   const [hotLeadSent, setHotLeadSent] = useState(false);
+  const [showThankYou, setShowThankYou] = useState(false);
   const [videoOpen, setVideoOpen] = useState(false);
   const annualSavings = SAVINGS_MAP[billRange] || 1500;
   const monthlyBill = BILL_AMOUNT_MAP[billRange] || 250;
@@ -101,6 +102,7 @@ const ResultsPage = ({ billRange, phone, onHotLead }: ResultsPageProps) => {
   const handleHotLead = () => {
     onHotLead();
     setHotLeadSent(true);
+    setShowThankYou(true);
   };
 
   const ClaimButton = ({ size = "lg" }: { size?: "md" | "lg" }) => (
@@ -403,6 +405,42 @@ const ResultsPage = ({ billRange, phone, onHotLead }: ResultsPageProps) => {
           </p>
         </div>
       </section>
+
+      {/* Thank You Modal */}
+      {showThankYou && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+          <div
+            className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+            onClick={() => setShowThankYou(false)}
+          />
+          <div className="relative bg-background border border-foreground/10 rounded-3xl p-8 md:p-10 max-w-sm w-full text-center shadow-2xl">
+            <button
+              onClick={() => setShowThankYou(false)}
+              className="absolute top-4 right-4 text-foreground/30 hover:text-foreground/60 transition-colors"
+            >
+              <X size={18} />
+            </button>
+
+            <div className="w-16 h-16 rounded-full bg-green-500/15 border border-green-500/30 flex items-center justify-center mx-auto mb-5">
+              <CheckCircle2 size={32} className="text-green-400" />
+            </div>
+
+            <h3 className="text-2xl font-black text-foreground mb-2 uppercase tracking-tight">
+              You're All Set!
+            </h3>
+            <p className="text-foreground/50 text-sm mb-6 leading-relaxed">
+              One of our solar specialists will be in touch with you <span className="text-foreground font-semibold">ASAP</span> to confirm your rebate and answer any questions.
+            </p>
+
+            <button
+              onClick={() => setShowThankYou(false)}
+              className="w-full py-3 rounded-xl bg-primary text-white font-bold uppercase tracking-wider text-sm hover:brightness-110 transition-all"
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Video Modal */}
       <Dialog open={videoOpen} onOpenChange={setVideoOpen}>
