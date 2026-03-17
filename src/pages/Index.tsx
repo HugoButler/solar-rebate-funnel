@@ -23,7 +23,7 @@ function sendLead(payload: {
 
 const Index = () => {
   const [step, setStep] = useState<Step>("hero");
-  const [isDark, setIsDark] = useState(false);
+  const [isDark, setIsDark] = useState(() => window.matchMedia('(prefers-color-scheme: dark)').matches);
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", isDark);
