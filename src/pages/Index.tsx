@@ -30,6 +30,13 @@ const Index = () => {
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute("content", isDark ? "#141414" : "#ffffff");
   }, [isDark]);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    const handler = (e: MediaQueryListEvent) => setIsDark(e.matches);
+    mq.addEventListener('change', handler);
+    return () => mq.removeEventListener('change', handler);
+  }, []);
   const [postcode, setPostcode] = useState("");
   const [billRange, setBillRange] = useState("");
   const [leadData, setLeadData] = useState({ name: "", phone: "", email: "" });
