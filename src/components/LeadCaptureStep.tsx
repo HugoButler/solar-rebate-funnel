@@ -76,7 +76,7 @@ const LeadCaptureStep = ({ onSubmit }: LeadCaptureStepProps) => {
         <div className="text-center mb-6">
           <p className="text-primary text-xs font-bold uppercase tracking-widest mb-2">Final Step</p>
           <h2 className="text-2xl md:text-3xl font-black text-foreground">
-            Your Rebate Estimate is Ready
+            Your Incentive Estimate is Ready
           </h2>
           <p className="text-foreground/50 mt-2 text-sm">Enter your details to unlock your personalised estimate</p>
         </div>
@@ -115,7 +115,7 @@ const LeadCaptureStep = ({ onSubmit }: LeadCaptureStepProps) => {
             type="submit"
             className="w-full py-4 px-8 rounded-xl bg-primary text-white font-bold text-lg uppercase tracking-wider hover:brightness-110 transition-all mt-1 shadow-[0_4px_24px_rgba(237,118,6,0.4)] animate-pulse-scale"
           >
-            See My Rebate →
+            See My Incentive →
           </button>
         </form>
 
@@ -132,7 +132,7 @@ const LeadCaptureStep = ({ onSubmit }: LeadCaptureStepProps) => {
               ))}
             </div>
             <p className="text-xl font-black text-foreground text-center">$4,200</p>
-            <p className="text-foreground/40 text-xs text-center mb-1">Estimated Solar Rebate</p>
+            <p className="text-foreground/40 text-xs text-center mb-1">Estimated Solar Incentive</p>
             <p className="text-green-500 text-sm font-bold text-center">Save $1,500/year</p>
           </div>
           {/* Lock overlay */}

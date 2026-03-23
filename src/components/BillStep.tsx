@@ -32,7 +32,7 @@ const BillStep = ({ onSelect }: BillStepProps) => {
           <h2 className="text-2xl md:text-3xl font-black text-foreground">
             What's your monthly electricity bill?
           </h2>
-          <p className="text-foreground/50 mt-2 text-sm">This helps us calculate your rebate estimate</p>
+          <p className="text-foreground/50 mt-2 text-sm">This helps us calculate your incentive estimate</p>
         </div>
 
         <div className="flex flex-col gap-3">

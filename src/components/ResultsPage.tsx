@@ -114,9 +114,9 @@ const ResultsPage = ({ billRange, phone, onHotLead }: ResultsPageProps) => {
       }`}
     >
       {hotLeadSent ? (
-        <><CheckCircle2 size={20} /> Rebate Claimed</>
+        <><CheckCircle2 size={20} /> Incentive Claimed</>
       ) : (
-        "Claim My Rebate →"
+        "Claim My Incentive →"
       )}
     </button>
   );
@@ -131,12 +131,12 @@ const ResultsPage = ({ billRange, phone, onHotLead }: ResultsPageProps) => {
           <div className="flex flex-col items-center md:hidden text-center">
             <p className="text-primary text-xs font-bold uppercase tracking-widest mb-2">Your Estimate</p>
             <h2 className="text-3xl font-black text-foreground uppercase tracking-tight mb-6">
-              Your Solar<br /><span className="text-primary">Rebate Estimate</span>
+              Your Solar<br /><span className="text-primary">Incentive Estimate</span>
             </h2>
 
             <div className="w-full max-w-[300px] mb-4">
               <div className="bg-green-500 rounded-2xl px-6 py-5 mb-3 text-center shadow-[0_8px_32px_rgba(34,197,94,0.3)]">
-                <p className="text-white/80 text-xs uppercase tracking-widest font-bold mb-1">Total Rebate Now ({systemKw}kW + Battery)</p>
+                <p className="text-white/80 text-xs uppercase tracking-widest font-bold mb-1">Total Incentive Now ({systemKw}kW + Battery)</p>
                 <p className="text-5xl font-black text-white">${totalRebateNow.toLocaleString()}</p>
               </div>
 
@@ -160,11 +160,11 @@ const ResultsPage = ({ billRange, phone, onHotLead }: ResultsPageProps) => {
             <div className="flex-1 text-left">
               <p className="text-primary text-xs font-bold uppercase tracking-widest mb-3">Your Estimate</p>
               <h2 className="text-5xl font-black text-foreground uppercase tracking-tight mb-8 leading-tight">
-                Your Solar<br /><span className="text-primary">Rebate Estimate</span>
+                Your Solar<br /><span className="text-primary">Incentive Estimate</span>
               </h2>
 
               <div className="bg-green-500 rounded-2xl px-8 py-6 mb-4 shadow-[0_8px_40px_rgba(34,197,94,0.3)] inline-block w-full">
-                <p className="text-white/80 text-sm uppercase tracking-widest font-bold mb-1">Total Rebate Now — {systemKw}kW + Battery</p>
+                <p className="text-white/80 text-sm uppercase tracking-widest font-bold mb-1">Total Incentive Now — {systemKw}kW + Battery</p>
                 <p className="text-7xl font-black text-white">${totalRebateNow.toLocaleString()}</p>
               </div>
 
@@ -350,14 +350,14 @@ const ResultsPage = ({ billRange, phone, onHotLead }: ResultsPageProps) => {
           {/* Urgency pill */}
           <div className="inline-flex items-center gap-2 bg-primary/10 border border-primary/30 rounded-full px-4 py-1.5 mb-6">
             <span className="w-2 h-2 rounded-full bg-primary animate-ping inline-block" />
-            <p className="text-primary text-xs font-bold uppercase tracking-widest">Battery Rebate Changing May 1, 2026</p>
+            <p className="text-primary text-xs font-bold uppercase tracking-widest">Battery Incentive Changing May 1, 2026</p>
           </div>
 
           <h3 className="text-3xl md:text-5xl font-black text-foreground mb-3 leading-tight">
             This Offer<br /><span className="text-primary">Won't Last</span>
           </h3>
           <p className="text-foreground/50 mb-8 text-sm md:text-base">
-            Your total rebate drops from <span className="text-green-500 font-bold">${totalRebateNow.toLocaleString()}</span> to <span className="text-red-400 font-bold">${totalRebateAfter.toLocaleString()}</span> on <span className="text-foreground font-semibold">May 1, 2026</span> — a <span className="text-primary font-bold">${batteryRebateLoss.toLocaleString()} loss</span> for every homeowner who waits.
+            Your total incentive drops from <span className="text-green-500 font-bold">${totalRebateNow.toLocaleString()}</span> to <span className="text-red-400 font-bold">${totalRebateAfter.toLocaleString()}</span> on <span className="text-foreground font-semibold">May 1, 2026</span> — a <span className="text-primary font-bold">${batteryRebateLoss.toLocaleString()} loss</span> for every homeowner who waits.
           </p>
 
           {/* Countdown timer */}
@@ -380,9 +380,9 @@ const ResultsPage = ({ billRange, phone, onHotLead }: ResultsPageProps) => {
           {/* Bullet points */}
           <div className="flex flex-col gap-3 max-w-sm mx-auto mb-10 text-left">
             {[
-              { text: `Install before May 1 and claim $${totalRebateNow.toLocaleString()} total rebate — drops to $${totalRebateAfter.toLocaleString()} after`, bold: true },
-              { text: `You lose $${batteryRebateLoss.toLocaleString()} by waiting — the battery rebate is cut on May 1`, bold: false },
-              { text: 'Solar rebates also reduce every January — the scheme ends entirely by 2030', bold: false },
+              { text: `Install before May 1 and claim $${totalRebateNow.toLocaleString()} total incentive — drops to $${totalRebateAfter.toLocaleString()} after`, bold: true },
+              { text: `You lose $${batteryRebateLoss.toLocaleString()} by waiting — the battery incentive is cut on May 1`, bold: false },
+              { text: 'Solar incentives also reduce every January — the scheme ends entirely by 2030', bold: false },
             ].map((item) => (
               <div key={item.text} className="flex items-start gap-3 bg-foreground/5 border border-foreground/10 rounded-xl px-4 py-3">
                 <span className="text-primary font-black text-sm mt-0.5 flex-shrink-0">✓</span>
@@ -395,7 +395,7 @@ const ResultsPage = ({ billRange, phone, onHotLead }: ResultsPageProps) => {
             Lock in your{" "}
             <span className="text-green-400">${annualSavings.toLocaleString()}/year</span>{" "}
             in savings —<br />
-            <span className="text-primary">claim your rebate today.</span>
+            <span className="text-primary">claim your incentive today.</span>
           </p>
 
           <ClaimButton size="lg" />
@@ -429,7 +429,7 @@ const ResultsPage = ({ billRange, phone, onHotLead }: ResultsPageProps) => {
               You're All Set!
             </h3>
             <p className="text-foreground/50 text-sm mb-6 leading-relaxed">
-              One of our solar specialists will be in touch with you <span className="text-foreground font-semibold">ASAP</span> to confirm your rebate and answer any questions.
+              One of our solar specialists will be in touch with you <span className="text-foreground font-semibold">ASAP</span> to confirm your incentive and answer any questions.
             </p>
 
             <button

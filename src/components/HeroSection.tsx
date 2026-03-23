@@ -67,7 +67,7 @@ const HeroSection = ({ onSubmitPostcode }: HeroSectionProps) => {
 
         <h1 className="text-4xl md:text-6xl font-black tracking-tight mb-4 text-foreground leading-[1.1]">
           Check Your Solar<br />
-          <span className="text-primary">Rebate Eligibility</span>
+          <span className="text-primary">Incentive Eligibility</span>
         </h1>
 
         <p className="text-foreground/70 text-base md:text-lg mb-8 font-medium">
@@ -114,7 +114,7 @@ const HeroSection = ({ onSubmitPostcode }: HeroSectionProps) => {
             disabled={postcode.length !== 4}
             className="w-full py-4 px-8 rounded-xl bg-primary text-white font-bold text-lg uppercase tracking-wider hover:brightness-110 transition-all disabled:opacity-30 disabled:cursor-not-allowed shadow-[0_4px_24px_rgba(237,118,6,0.4)]"
           >
-            Check My Rebate →
+            Check My Incentive →
           </button>
         </form>
 
